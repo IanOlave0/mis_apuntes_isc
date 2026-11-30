@@ -2,15 +2,15 @@
 
 > [English](#setup) · [Versión en español](#versión-en-español)
 
-Study notes (in Spanish) for Computer Systems Engineering: Git/GitHub and
-Machine Learning fundamentals, from linear regression to classification
-with logistic regression. Every notebook runs end to end with the pinned
-environment below.
+Study notes (in Spanish) for Computer Systems Engineering: Git/GitHub,
+Machine Learning fundamentals (from linear regression to classification
+with logistic regression) and neural networks with TensorFlow. The
+notebooks are meant to run end to end with the pinned environment below.
 
 ## Setup
 
-Requirements: Python 3.12 and a fresh clone (about 2 MB — the virtual
-environment is intentionally **not** tracked in git).
+Requirements: Python 3.12 and a fresh clone. The virtual environment is
+intentionally **not** tracked in git.
 
 ```bash
 git clone https://github.com/IanOlave0/mis_apuntes_isc.git
@@ -28,34 +28,55 @@ and run all cells.
 
 ## Layout
 
-- `apuntes_ML/` — ML labs: `01` intro, `02` linear regression,
-  `03` gradient descent, `04` multiple regression, `05` gradient descent
-  in practice (scaling, polynomial features), `06` classification with
-  logistic regression.
-- `apuntes_gitygithub/` — Git and GitHub notes.
-- `requirements.txt` — pinned versions (NumPy, Matplotlib, ipykernel)
-  that every notebook was verified against.
+- `apuntes_ML/Regression_and_Classification/` — course 1 (10 notebooks):
+  `01` intro to ML, `02` regression model, `03` gradient descent,
+  `04` multiple linear regression, `05` gradient descent in practice
+  (scaling, polynomial features), `06` intro to classification,
+  `07` cost function for logistic regression, `08` gradient descent for
+  logistic regression, `09` overfitting and generalization, `10`
+  regularization.
+- `apuntes_ML/Advanced_learning_Algorithms/` — course 2 (neural networks,
+  8 notebooks so far): `01` intro to neural networks, `02` notation and
+  forward propagation, `03` TensorFlow intro, `04` Dense, Sequential and
+  vectorization, `05` training workflow compared with course 1, `06`
+  activation functions and ReLU, `07` multiclass classification with
+  softmax (including one-hot and multi-label), `08` derivatives, gradient
+  descent and backpropagation (computation graph).
+- `apuntes_ML/Resources/` — images used by the notebooks.
+- `apuntes_gitgithub/` — Git and GitHub notes.
+- `requirements.txt` — pinned versions (NumPy, Matplotlib, ipykernel,
+  tensorflow-cpu) that the notebooks were verified against.
 
 ## Reproducibility
 
-`requirements.txt` pins the exact versions all notebooks were executed
-with. To verify from scratch: create a fresh virtualenv, install the
-requirements, and execute every code cell of every notebook under
-`apuntes_ML/` — all of them must run without errors.
+`requirements.txt` pins the exact versions the notebooks were executed
+with. There is no automated check, so verification is manual. To run
+every notebook from scratch without modifying the repo (outputs go to a
+temporary folder), from the activated virtualenv:
+
+```bash
+pip install nbconvert
+mkdir -p /tmp/verificacion
+find apuntes_ML -name '*.ipynb' -exec jupyter nbconvert --to notebook --execute --output-dir /tmp/verificacion {} +
+```
+
+A notebook is verified when this completes without errors. `nbconvert` is
+not in `requirements.txt`, so it is installed separately.
 
 ---
 
 ## Versión en español
 
 Apuntes de estudio (en español) para Ingeniería en Sistemas
-Computacionales: Git/GitHub y fundamentos de Machine Learning, desde
-regresión lineal hasta clasificación con regresión logística. Cada
-notebook corre de principio a fin con el entorno fijado abajo.
+Computacionales: Git/GitHub, fundamentos de Machine Learning (desde
+regresión lineal hasta clasificación con regresión logística) y redes
+neuronales con TensorFlow. Los notebooks están pensados para correr de
+principio a fin con el entorno fijado abajo.
 
 ## Instalación
 
-Requisitos: Python 3.12 y un clon fresco (unos 2 MB — el entorno virtual
-intencionalmente **no** está trackeado en git).
+Requisitos: Python 3.12 y un clon fresco. El entorno virtual
+intencionalmente **no** está trackeado en git.
 
 ```bash
 git clone https://github.com/IanOlave0/mis_apuntes_isc.git
@@ -73,17 +94,37 @@ Luego abre cualquier notebook en `apuntes_ML/` con el kernel
 
 ## Estructura
 
-- `apuntes_ML/` — labs de ML: `01` intro, `02` regresión lineal,
-  `03` descenso del gradiente, `04` regresión múltiple, `05` descenso del
-  gradiente en la práctica (escalamiento, features polinomiales),
-  `06` clasificación con regresión logística.
-- `apuntes_gitygithub/` — apuntes de Git y GitHub.
-- `requirements.txt` — versiones fijadas (NumPy, Matplotlib, ipykernel)
-  contra las que se verificó cada notebook.
+- `apuntes_ML/Regression_and_Classification/` — curso 1 (10 notebooks):
+  `01` intro a ML, `02` modelo de regresión, `03` descenso del gradiente,
+  `04` regresión lineal múltiple, `05` descenso del gradiente en la
+  práctica (escalamiento, features polinomiales), `06` intro a
+  clasificación, `07` función de costo para regresión logística, `08`
+  descenso del gradiente para regresión logística, `09` overfitting y
+  generalización, `10` regularización.
+- `apuntes_ML/Advanced_learning_Algorithms/` — curso 2 (redes
+  neuronales, 8 notebooks por ahora): `01` intro a redes neuronales, `02`
+  notación y forward propagation, `03` intro a TensorFlow, `04` Dense,
+  Sequential y vectorización, `05` flujo de entrenamiento comparado con
+  el curso 1, `06` funciones de activación y ReLU, `07` clasificación
+  multiclase con softmax (incluye one-hot y multi-label), `08` derivadas,
+  descenso del gradiente y backpropagation (computation graph).
+- `apuntes_ML/Resources/` — imágenes usadas por los notebooks.
+- `apuntes_gitgithub/` — apuntes de Git y GitHub.
+- `requirements.txt` — versiones fijadas (NumPy, Matplotlib, ipykernel,
+  tensorflow-cpu) contra las que se verificaron los notebooks.
 
 ## Reproducibilidad
 
 `requirements.txt` fija las versiones exactas con las que se ejecutaron
-todos los notebooks. Para verificar desde cero: crea un virtualenv
-nuevo, instala los requirements y ejecuta cada celda de código de cada
-notebook en `apuntes_ML/` — todas deben correr sin errores.
+los notebooks. No hay verificación automática, así que la comprobación es
+manual. Para ejecutar todos los notebooks desde cero sin modificar el repo
+(las salidas van a una carpeta temporal), con el virtualenv activado:
+
+```bash
+pip install nbconvert
+mkdir -p /tmp/verificacion
+find apuntes_ML -name '*.ipynb' -exec jupyter nbconvert --to notebook --execute --output-dir /tmp/verificacion {} +
+```
+
+Un notebook queda verificado cuando el comando termina sin errores.
+`nbconvert` no está en `requirements.txt`, por eso se instala aparte.
